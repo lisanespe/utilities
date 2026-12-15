@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mise + dbt cheat sheet · Work Utilities</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="../index.html">Work Utilities</a>
+    <div class="nav-group">
+      <h3>Cheat sheets</h3>
+      <a href="index.html">All cheat sheets</a>
+      <a href="herdr.html">Herdr</a>
+      <a class="active" href="mise-dbt.html">mise + dbt</a>
+      <a href="https://neovimcheatsheet.com/" target="_blank" rel="noopener">Neovim (external) ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <h1>mise + dbt</h1>
+      <p>Environment, dependencies and dbt commands for <code>datalake-dbt</code>. Click any command to copy it.</p>
+    </header>
+
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="Filter commands…" autocomplete="off">
+      <span class="hint">Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear</span>
+    </div>
+
+    <div class="toc">
+      <a href="#workflow">Daily workflow</a>
+      <a href="#mise">mise</a>
+      <a href="#uv">uv</a>
+      <a href="#dbt">dbt commands</a>
+      <a href="#flags">Useful flags</a>
+      <a href="#selection">Selection syntax</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </div>
+
+    <p id="no-results" class="empty hidden">No commands match that filter.</p>
+
+    <!-- Daily workflow -->
+    <section class="sheet" id="workflow">
+      <h2>Daily workflow</h2>
+      <p class="lead"><code>cd</code> into the repo and mise activates <code>.venv</code> and loads <code>.env</code> on its own; everything below runs from there.</p>
+      <ol class="steps">
+        <li><code class="cmd">cd datalake-dbt</code>: the environment loads automatically.</li>
+        <li><code class="cmd">git pull</code> then <code class="cmd">mise run sync</code>: dependencies match <code>uv.lock</code>.</li>
+        <li><code class="cmd">mise run debug</code>: confirm the Redshift connection.</li>
+        <li><code class="cmd">dbt build -s state:modified+ --state ./prod-artifacts</code>, or <code class="cmd">dbt build -s my_model+</code> while iterating.</li>
+        <li><code class="cmd">dbt show -s my_model --limit 20</code>: eyeball the output.</li>
+        <li><code class="cmd">mise run lint</code> before committing.</li>
+      </ol>
+    </section>
+
+    <!-- mise -->
+    <section class="sheet" id="mise">
+      <h2>mise</h2>
+      <p class="lead">mise reads <code>mise.toml</code> in the repo root: <code>[tools]</code> pins versions, <code>[env]</code> sets variables and the venv, <code>[tasks]</code> holds shortcuts.</p>
+      <table>
+        <tr><td class="cmd"><code>eval "$(mise activate zsh)"</code></td><td>Shell hook, goes in <code>~/.zshrc</code> (once).</td></tr>
+        <tr><td class="cmd"><code>mise trust</code></td><td>Allow a new or edited <code>mise.toml</code>.</td></tr>
+        <tr><td class="cmd"><code>mise install</code></td><td>Install every tool in <code>[tools]</code>.</td></tr>
+        <tr><td class="cmd"><code>mise use python@3.12</code></td><td>Pin a tool and write it to <code>mise.toml</code>.</td></tr>
+        <tr><td class="cmd"><code>mise ls</code></td><td>Installed tools and active versions.</td></tr>
+        <tr><td class="cmd"><code>mise outdated</code><span class="sep">/</span><code>mise upgrade</code></td><td>Check and upgrade tool versions.</td></tr>
+        <tr><td class="cmd"><code>mise env</code></td><td>Print the variables mise exports here.</td></tr>
+        <tr><td class="cmd"><code>mise set KEY=value</code></td><td>Add a variable to <code>[env]</code> (not for secrets).</td></tr>
+        <tr><td class="cmd"><code>mise tasks</code></td><td>List tasks.</td></tr>
+        <tr><td class="cmd"><code>mise run build -- -s my_model+</code></td><td>Run a task; args after <code>--</code> pass through.</td></tr>
+        <tr><td class="cmd"><code>mise x -- dbt debug</code></td><td>Run one command inside the env without activating.</td></tr>
+        <tr><td class="cmd"><code>mise doctor</code></td><td>Diagnose activation or config problems.</td></tr>
+        <tr><td class="cmd"><code>mise self-update</code></td><td>Update mise itself (curl install only; Arch: <code>pacman -Syu</code>).</td></tr>
+      </table>
+      <div class="callout">Secrets live in <code>.env</code> (loaded by <code>_.file = ".env"</code>), never in <code>mise.toml</code>.</div>
+    </section>
+
+    <!-- uv -->
+    <section class="sheet" id="uv">
+      <h2>uv <small>· dependencies</small></h2>
+      <p class="lead">mise provides Python and uv; uv owns <code>pyproject.toml</code> and <code>uv.lock</code>. Commit both.</p>
+      <table>
+        <tr><td class="cmd"><code>uv add dbt-redshift</code></td><td>Add a dependency and update the lock.</td></tr>
+        <tr><td class="cmd"><code>uv add --dev sqlfluff</code></td><td>Add a dev-only dependency.</td></tr>
+        <tr><td class="cmd"><code>uv remove pandas</code></td><td>Remove a dependency.</td></tr>
+        <tr><td class="cmd"><code>uv sync</code></td><td>Make <code>.venv</code> match <code>uv.lock</code>.</td></tr>
+        <tr><td class="cmd"><code>uv sync --frozen</code></td><td>Same, but fail instead of touching the lock (CI).</td></tr>
+        <tr><td class="cmd"><code>uv lock --upgrade-package dbt-core</code></td><td>Bump one package.</td></tr>
+        <tr><td class="cmd"><code>uv tree</code></td><td>Dependency tree.</td></tr>
+        <tr><td class="cmd"><code>uv pip list</code></td><td>What is installed in <code>.venv</code>.</td></tr>
+        <tr><td class="cmd"><code>uv export --no-dev &gt; requirements.txt</code></td><td>Plain requirements (Lambda, Docker).</td></tr>
+      </table>
+    </section>
+
+    <!-- dbt commands -->
+    <section class="sheet" id="dbt">
+      <h2>dbt commands</h2>
+      <p class="lead"><code>dbt build</code> is the default: it runs models, tests, seeds and snapshots in DAG order and stops downstream nodes when a test fails.</p>
+      <table>
+        <tr><td class="cmd"><code>dbt debug</code></td><td>Check <code>profiles.yml</code> and the connection.</td></tr>
+        <tr><td class="cmd"><code>dbt deps</code></td><td>Install packages from <code>packages.yml</code>.</td></tr>
+        <tr><td class="cmd"><code>dbt parse</code></td><td>Parse the project, catch YAML/Jinja errors fast.</td></tr>
+        <tr><td class="cmd"><code>dbt build -s &lt;sel&gt;</code></td><td>Run + test the selection.</td></tr>
+        <tr><td class="cmd"><code>dbt run -s &lt;sel&gt;</code></td><td>Models only.</td></tr>
+        <tr><td class="cmd"><code>dbt test -s &lt;sel&gt;</code></td><td>Tests only.</td></tr>
+        <tr><td class="cmd"><code>dbt seed -s &lt;seed&gt;</code></td><td>Load CSV seeds.</td></tr>
+        <tr><td class="cmd"><code>dbt snapshot</code></td><td>Run snapshots.</td></tr>
+        <tr><td class="cmd"><code>dbt compile -s &lt;model&gt;</code></td><td>Render SQL to <code>target/compiled/</code> without running.</td></tr>
+        <tr><td class="cmd"><code>dbt show -s &lt;model&gt; --limit 20</code></td><td>Preview a model's rows.</td></tr>
+        <tr><td class="cmd"><code>dbt show --inline "select ..."</code></td><td>Run an ad-hoc query with refs.</td></tr>
+        <tr><td class="cmd"><code>dbt ls -s &lt;sel&gt;</code></td><td>List what a selector matches (dry run).</td></tr>
+        <tr><td class="cmd"><code>dbt retry</code></td><td>Re-run only what failed in the last command.</td></tr>
+        <tr><td class="cmd"><code>dbt source freshness</code></td><td>Check source loaded-at times.</td></tr>
+        <tr><td class="cmd"><code>dbt docs generate &amp;&amp; dbt docs serve</code></td><td>Build and open the docs site.</td></tr>
+        <tr><td class="cmd"><code>dbt clean</code></td><td>Delete <code>target/</code> and <code>dbt_packages/</code>.</td></tr>
+      </table>
+    </section>
+
+    <!-- Flags -->
+    <section class="sheet" id="flags">
+      <h2>Useful flags</h2>
+      <table>
+        <tr><td class="cmd"><code>--full-refresh</code></td><td>Rebuild incrementals; with <code>seed</code>, recreate the table (needed after <code>column_types</code> changes).</td></tr>
+        <tr><td class="cmd"><code>--target prod</code></td><td>Use another output from <code>profiles.yml</code>.</td></tr>
+        <tr><td class="cmd"><code>--vars '{start_date: 2026-01-01}'</code></td><td>Pass project variables.</td></tr>
+        <tr><td class="cmd"><code>--exclude &lt;sel&gt;</code></td><td>Drop nodes from the selection.</td></tr>
+        <tr><td class="cmd"><code>--fail-fast</code><span class="sep">/</span><code>-x</code></td><td>Stop at the first failure.</td></tr>
+        <tr><td class="cmd"><code>--threads 8</code></td><td>Parallelism for this run.</td></tr>
+        <tr><td class="cmd"><code>--defer --state &lt;dir&gt;</code></td><td>Read unbuilt upstream models from prod artifacts.</td></tr>
+        <tr><td class="cmd"><code>--no-partial-parse</code></td><td>Force a full re-parse.</td></tr>
+        <tr><td class="cmd"><code>--debug</code></td><td>Verbose logs, including the SQL sent.</td></tr>
+      </table>
+    </section>
+
+    <!-- Selection -->
+    <section class="sheet" id="selection">
+      <h2>Selection syntax <small>· -s</small></h2>
+      <p class="lead">A space between selectors means OR; a comma means AND. Check any selector with <code>dbt ls -s</code> before running it.</p>
+      <table>
+        <tr><td class="cmd"><code>fct_insurance</code></td><td>That model.</td></tr>
+        <tr><td class="cmd"><code>fct_insurance+</code></td><td>It and everything downstream.</td></tr>
+        <tr><td class="cmd"><code>+fct_insurance</code></td><td>It and everything upstream.</td></tr>
+        <tr><td class="cmd"><code>2+fct_insurance</code></td><td>It and two levels upstream.</td></tr>
+        <tr><td class="cmd"><code>@int_invoices_metrics</code></td><td>It, its descendants, and all their parents.</td></tr>
+        <tr><td class="cmd"><code>path:models/marts/retail</code></td><td>Everything in a folder.</td></tr>
+        <tr><td class="cmd"><code>stg_odoo__*</code></td><td>Name wildcard.</td></tr>
+        <tr><td class="cmd"><code>tag:daily</code></td><td>Nodes with a tag.</td></tr>
+        <tr><td class="cmd"><code>source:odoo_argentina_prod+</code></td><td>Everything built from a source.</td></tr>
+        <tr><td class="cmd"><code>resource_type:seed</code></td><td>All seeds (also <code>model</code>, <code>test</code>, <code>snapshot</code>).</td></tr>
+        <tr><td class="cmd"><code>config.materialized:incremental</code></td><td>By config value.</td></tr>
+        <tr><td class="cmd"><code>test_type:unit</code></td><td>Unit tests only.</td></tr>
+        <tr><td class="cmd"><code>state:modified+ --state &lt;dir&gt;</code></td><td>Changed vs. a saved manifest, plus downstream.</td></tr>
+        <tr><td class="cmd"><code>result:error+ --state target</code></td><td>Failed in the last run, plus downstream.</td></tr>
+        <tr><td class="cmd"><code>tag:daily,path:models/marts</code></td><td>Intersection (AND).</td></tr>
+        <tr><td class="cmd"><code>-s marts --exclude tag:deprecated</code></td><td>Folder minus a tag.</td></tr>
+      </table>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section class="sheet" id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <table>
+        <tr><td class="sym"><code>.venv</code> not active after <code>cd</code></td><td><code class="cmd">mise doctor</code>; check the shell hook is in <code>~/.zshrc</code>; run <code class="cmd">mise trust</code>.</td></tr>
+        <tr><td class="sym"><code>mise.toml</code> changes ignored</td><td><code class="cmd">mise trust</code> again after editing.</td></tr>
+        <tr><td class="sym">Env var required but not provided</td><td>Variable missing from <code>.env</code>; check with <code class="cmd">mise env | grep REDSHIFT</code>.</td></tr>
+        <tr><td class="sym"><code>dbt: command not found</code></td><td><code class="cmd">mise run sync</code>, then <code class="cmd">which dbt</code> should point into <code>.venv</code>.</td></tr>
+        <tr><td class="sym">Could not find profile</td><td><code class="cmd">echo $DBT_PROFILES_DIR</code> should be the repo root.</td></tr>
+        <tr><td class="sym">Weird parse errors after switching branch</td><td><code class="cmd">mise run clean</code> (deletes <code>partial_parse.msgpack</code>) or <code>--no-partial-parse</code>.</td></tr>
+        <tr><td class="sym">Empty <code>.sql</code> file breaks parsing</td><td>Delete it or add a <code>select 1</code> placeholder.</td></tr>
+        <tr><td class="sym">Seed column type change not applied</td><td><code class="cmd">dbt seed -s &lt;seed&gt; --full-refresh</code></td></tr>
+        <tr><td class="sym">Package macros missing (<code>dbt_utils</code>)</td><td><code class="cmd">dbt deps</code></td></tr>
+        <tr><td class="sym">Need the exact SQL that failed</td><td><code>target/run/</code> (executed) or <code>target/compiled/</code>; or <code>--debug</code>.</td></tr>
+        <tr><td class="sym">Lock conflict after merge</td><td><code class="cmd">uv lock</code>, then <code class="cmd">uv sync</code>.</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

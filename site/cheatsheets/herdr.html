@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herdr cheat sheet · Work Utilities</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="../index.html">Work Utilities</a>
+    <div class="nav-group">
+      <h3>Cheat sheets</h3>
+      <a href="index.html">All cheat sheets</a>
+      <a class="active" href="herdr.html">Herdr</a>
+      <a href="mise-dbt.html">mise + dbt</a>
+      <a href="https://neovimcheatsheet.com/" target="_blank" rel="noopener">Neovim (external) ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <h1>Herdr</h1>
+      <p>Native shortcuts of the Herdr app (0.1.21), plus the nvim keys from your config.</p>
+    </header>
+
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="Filter keys or actions…" autocomplete="off">
+      <span class="hint">Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear</span>
+    </div>
+
+    <div class="toc">
+      <a href="#spaces">Spaces</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#panes">Panes</a>
+      <a href="#agents">Agents</a>
+      <a href="#window">Window</a>
+      <a href="#terminal">Terminal</a>
+      <a href="#nvim">In nvim</a>
+    </div>
+
+    <p id="no-results" class="empty hidden">No keys match that filter.</p>
+
+    <section class="sheet" id="spaces">
+      <h2>Spaces</h2>
+      <table>
+        <tr>
+          <td class="keys"><kbd>Alt</kbd>-<kbd>1</kbd>…<kbd>9</kbd></td>
+          <td>Go to space 1–9.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>PgDn</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>PgUp</kbd></td>
+          <td>Next / previous space.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>N</kbd></td>
+          <td>New space.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Shift</kbd>-<kbd>F2</kbd></td>
+          <td>Rename the space.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="sheet" id="tabs">
+      <h2>Tabs</h2>
+      <table>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>1</kbd>…<kbd>9</kbd></td>
+          <td>Go to tab 1–9.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Tab</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>PgDn</kbd><span class="sep">/</span><kbd>Alt</kbd>-<kbd>]</kbd></td>
+          <td>Next tab.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>Tab</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>PgUp</kbd><span class="sep">/</span><kbd>Alt</kbd>-<kbd>[</kbd></td>
+          <td>Previous tab.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>T</kbd></td>
+          <td>New tab.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>W</kbd></td>
+          <td>Close the tab and end its terminals.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>F2</kbd> <span class="sep">or double-click</span></td>
+          <td>Rename the tab.</td>
+        </tr>
+        <tr>
+          <td class="keys"><span class="sep">Drag / right-click</span></td>
+          <td>Reorder tabs / open the tab menu.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="sheet" id="panes">
+      <h2>Panes</h2>
+      <table>
+        <tr>
+          <td class="keys"><kbd>Alt</kbd>-<kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd></td>
+          <td>Move to the pane on the left / below / above / on the right.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Alt</kbd>-<kbd>←</kbd><span class="sep">/</span><kbd>Alt</kbd>-<kbd>→</kbd></td>
+          <td>Move to the pane on the left / right.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Alt</kbd>-<kbd>Shift</kbd>-<kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd></td>
+          <td>Swap the pane with its neighbor in that direction.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>O</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>E</kbd></td>
+          <td>Split right / down.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>Z</kbd></td>
+          <td>Zoom: show only this pane, or all again.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>X</kbd></td>
+          <td>Close the pane and end its terminal.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="sheet" id="agents">
+      <h2>Agents</h2>
+      <table>
+        <tr>
+          <td class="keys"><kbd>Alt</kbd>-<kbd>↓</kbd><span class="sep">/</span><kbd>Alt</kbd>-<kbd>↑</kbd></td>
+          <td>Next / previous agent, in the order of the agents list.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="sheet" id="window">
+      <h2>Window</h2>
+      <table>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>P</kbd></td>
+          <td>Command palette: every command by name, with its key.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>K</kbd></td>
+          <td>“Go to…” picker: type to filter, <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd> to go, <kbd>Ctrl</kbd>-<kbd>d</kbd> closes the selected tab.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>B</kbd></td>
+          <td>Show or hide the sidebar.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>L</kbd></td>
+          <td>Next layout.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>,</kbd></td>
+          <td>Settings.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>?</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>/</kbd></td>
+          <td>List of every key.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>+</kbd><span class="sep">or</span><kbd>=</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>-</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>0</kbd></td>
+          <td>Zoom in / out / reset.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="sheet" id="terminal">
+      <h2>Terminal</h2>
+      <table>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>C</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>Insert</kbd></td>
+          <td>Copy the selection.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>V</kbd><span class="sep">/</span><kbd>Shift</kbd>-<kbd>Insert</kbd></td>
+          <td>Paste.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>V</kbd></td>
+          <td>Paste an image when the terminal is on another machine; otherwise the key goes to the program.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Shift</kbd>-<kbd>F</kbd></td>
+          <td>Search the screen and scrollback: <kbd>Enter</kbd> / <kbd>Shift</kbd>-<kbd>Enter</kbd> between matches, <kbd>Esc</kbd> closes.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>←</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>→</kbd></td>
+          <td>Back / forward one word.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>Backspace</kbd></td>
+          <td>Delete the previous word.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Shift</kbd> <span class="sep">+ right-click</span></td>
+          <td>Always opens Herdr’s menu, even when the program uses the mouse.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="sheet" id="nvim">
+      <h2>In nvim <small>· keys from your config, leader = Space</small></h2>
+      <table>
+        <tr>
+          <td class="keys"><kbd>Space</kbd> <kbd>w</kbd><span class="sep">/</span><kbd>Ctrl</kbd>-<kbd>s</kbd></td>
+          <td>Save (<kbd>Ctrl</kbd>-<kbd>s</kbd> works in insert mode too).</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Space</kbd> <kbd>q</kbd><span class="sep">/</span><kbd>Space</kbd> <kbd>w</kbd> <kbd>q</kbd><span class="sep">/</span><kbd>Space</kbd> <kbd>Q</kbd></td>
+          <td>Quit / save and quit / force-quit everything.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Space</kbd> <kbd>s</kbd> <kbd>v</kbd><span class="sep">/</span><kbd>Space</kbd> <kbd>s</kbd> <kbd>h</kbd><span class="sep">/</span><kbd>Space</kbd> <kbd>s</kbd> <kbd>c</kbd></td>
+          <td>Vertical split / horizontal split / close the split.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Space</kbd> <kbd>b</kbd> <kbd>n</kbd><span class="sep">/</span><kbd>Space</kbd> <kbd>b</kbd> <kbd>p</kbd><span class="sep">/</span><kbd>Space</kbd> <kbd>b</kbd> <kbd>d</kbd></td>
+          <td>Next / previous / delete buffer.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Ctrl</kbd>-<kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd></td>
+          <td>Move between nvim splits.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Space</kbd> <kbd>j</kbd><span class="sep">/</span><kbd>Space</kbd> <kbd>k</kbd></td>
+          <td>Move the line down / up.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>J</kbd><span class="sep">/</span><kbd>K</kbd> <span class="sep">(visual)</span></td>
+          <td>Move the selection down / up.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>&lt;</kbd><span class="sep">/</span><kbd>&gt;</kbd> <span class="sep">(visual)</span></td>
+          <td>Indent and keep the selection.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>Esc</kbd></td>
+          <td>Clear search highlighting.</td>
+        </tr>
+        <tr>
+          <td class="keys"><kbd>y</kbd><span class="sep">/</span><kbd>p</kbd></td>
+          <td>Yank and paste go through the Windows clipboard.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="sheet" id="notes">
+      <h2>Notes</h2>
+      <ul class="notes">
+        <li>Shortcuts live in <code>~/.config/herdr-app/keys.json</code>; changes apply while Herdr is open.</li>
+        <li>Herdr takes <kbd>Alt</kbd>-<kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd> before nvim sees them, so nvim moves lines with <kbd>Space</kbd> <kbd>j</kbd> / <kbd>k</kbd> instead.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

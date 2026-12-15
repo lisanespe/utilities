@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work Utilities</title>
+  <meta name="claude:search" content="Work Utilities: a small site of quick-reference cheat sheets for everyday work. Covers native Herdr app shortcuts with nvim config keys, and the mise + dbt daily workflow, with a live filter on each page and a link to an external Neovim cheat sheet. Clean light layout with a sidebar.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="brand" href="index.html">Work Utilities</a>
+    <div class="nav-group">
+      <h3>Cheat sheets</h3>
+      <a href="cheatsheets/index.html">All cheat sheets</a>
+      <a href="cheatsheets/herdr.html">Herdr</a>
+      <a href="cheatsheets/mise-dbt.html">mise + dbt</a>
+      <a href="https://neovimcheatsheet.com/" target="_blank" rel="noopener">Neovim (external) ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <h1>Work Utilities</h1>
+      <p>Useful references for everyday work.</p>
+    </header>
+
+    <section class="block">
+      <h2><a href="cheatsheets/index.html">Cheat sheets</a></h2>
+      <div class="cards">
+        <a class="card" href="cheatsheets/herdr.html">
+          <span class="tag">Terminal</span>
+          <h2>Herdr</h2>
+          <p>Native Herdr shortcuts for spaces, tabs, panes, agents and terminals, plus nvim config keys.</p>
+        </a>
+        <a class="card" href="cheatsheets/mise-dbt.html">
+          <span class="tag">Data</span>
+          <h2>mise + dbt</h2>
+          <p>Daily workflow for datalake-dbt: mise, uv, dbt commands, flags, selection syntax and troubleshooting.</p>
+        </a>
+        <a class="card" href="https://neovimcheatsheet.com/" target="_blank" rel="noopener">
+          <span class="tag">Editor · external</span>
+          <h2>Neovim ↗</h2>
+          <p>neovimcheatsheet.com: general Neovim motions, editing and commands.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
